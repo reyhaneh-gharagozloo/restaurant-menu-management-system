@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div class="hero-overlay">
+    <h1>رستوران ما</h1>
+    <p>
+        تجربه‌ای متفاوت از طعم و زیبایی
+    </p>
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        مشاهده منو
+    </button>
+</div>
+</section>
+<section class="categories" id="menu">
+<h2>
+    دسته‌بندی منو
+</h2>
+<div class="category-container">
+    <a href="{{ url_for('menu') }}" class="category-card">
+        <img
+            src="{{ url_for('static', filename='images/categories/all_foods.png') }}"
+            alt="همه غذاها">
+        <h3>
+            همه غذاها
+        </h3>
+    </a>
+    {% for category in categories %}
+    <a
+        href="{{ url_for('menu', category_id=category['category_id']) }}"
+        class="category-card">
+        <img
+            src="{{ url_for('static', filename='images/categories/' + category['image']) }}"
+            alt="{{ category['name'] }}">
+        <h3>
+            {{ category['name'] }}
+        </h3>
+    </a>
+    {% endfor %}
+</div>
+</section>
+<section class="popular-food">
+<h2>
+    🌸 غذاهای محبوب
+</h2>
+<div class="food-container">
+    {% for food in popular_foods %}
+    <div class="food-card">
+        <div class="food-image">
+            <img
+                src="{{ url_for('static', filename='images/products/' + food['image']) }}"
+                alt="{{ food['name'] }}">
+        </div>
+        <div class="food-info">
+            <h3>
+                {{ food['name'] }}
+            </h3>
+            <p>
+                {{ food['description'] }}
+            </p>
+            <span class="price">
+                {{ "{:,}".format(food['price']) }} تومان
+            </span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</section>
+{% endblock %}

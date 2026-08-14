@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="menu-page">
+<div class="menu-header">
+    <h1>
+        🍽️ منوی رستوران
+    </h1>
+    <p>
+        غذاهای مورد علاقه خود را انتخاب کنید
+    </p>
+</div>
+<div class="food-container">
+    {% for food in foods %}
+    <div class="food-card">
+        <div class="food-image">
+            <img
+                src="{{ url_for('static', filename='images/products/' + food['image']) }}"
+                alt="{{ food['name'] }}">
+        </div>
+        <div class="food-info">
+            <h3>
+                {{ food['name'] }}
+            </h3>
+            <p>
+                {{ food['description'] }}
+            </p>
+            <span class="food-category">
+                {{ food['category_name'] }}
+            </span>
+            <span class="price">
+                {{ "{:,}".format(food['price']) }} تومان
+            </span>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-menu">
+        <h2>
+            در این دسته‌بندی غذایی وجود ندارد 🌸
+        </h2>
+        <p>
+            می‌توانید سایر غذاهای منو را مشاهده کنید.
+        </p>
+        <a href="{{ url_for('menu') }}">
+            🍽️ مشاهده همه غذاها
+        </a>
+    </div>
+    {% endfor %}
+</div>
+</section>
+{% endblock %}

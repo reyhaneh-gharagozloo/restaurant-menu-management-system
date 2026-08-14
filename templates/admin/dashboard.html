@@ -1,0 +1,69 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}
+داشبورد
+{% endblock %}
+{% block page_title %}
+داشبورد مدیریت
+{% endblock %}
+{% block content %}
+<div class="dashboard-preview">
+    <div class="dashboard-message">
+        <h2>
+            منوی رستوران 🍽️
+        </h2>
+        <p>
+            برای ویرایش یا اضافه کردن غذا، از منوی کنار صفحه اقدام نمایید.
+        </p>
+    </div>
+    <div class="dashboard-products">
+        {% for food in foods %}
+        <div class="dashboard-product-card">
+            <div class="dashboard-product-image">
+                <img
+                    src="{{ url_for('static', filename='images/products/' + food['image']) }}"
+                    alt="{{ food['name'] }}"
+                >
+            </div>
+            <div class="dashboard-product-info">
+                <h3>
+                    {{ food['name'] }}
+                </h3>
+                <p class="dashboard-product-description">
+                    {{ food['description'] }}
+                </p>
+                <div class="dashboard-product-bottom">
+                    <span class="dashboard-product-price">
+                        {{ "{:,}".format(food['price']) }} تومان
+                    </span>
+                    <span class="dashboard-product-category">
+                        {{ food['category_name'] }}
+                    </span>
+                </div>
+                {% if food['status'] == 'existing' %}
+                    <div class="dashboard-product-status available">
+                        موجود
+                    </div>
+                {% else %}
+                    <div class="dashboard-product-status unavailable">
+                        ناموجود
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="dashboard-empty">
+            <div>
+                🍽️
+            </div>
+            <p>
+                هنوز غذایی در منو ثبت نشده است.
+            </p>
+            <a href="{{ url_for('add_food') }}">
+                ➕ افزودن اولین غذا
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

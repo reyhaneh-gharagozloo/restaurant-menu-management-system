@@ -1,0 +1,53 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}
+ورود مدیر
+{% endblock %}
+{% block content %}
+<div class="login-page">
+    <div class="login-box">
+        <div class="login-icon">
+            🔐
+        </div>
+        <h2>
+            ورود مدیر
+        </h2>
+        <p class="login-description">
+            برای ورود به پنل مدیریت اطلاعات خود را وارد کنید.
+        </p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('admin_login') }}">
+            <div class="form-group">
+                <label>
+                    نام کاربری
+                </label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="نام کاربری خود را وارد کنید"
+                    required>
+            </div>
+            <div class="form-group">
+                <label>
+                    رمز عبور
+                </label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="رمز عبور خود را وارد کنید"
+                    required>
+            </div>
+            <button type="submit">
+                ورود به پنل
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

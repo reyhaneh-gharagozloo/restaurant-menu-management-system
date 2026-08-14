@@ -1,0 +1,148 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}
+ویرایش غذا
+{% endblock %}
+{% block page_title %}
+ویرایش غذا
+{% endblock %}
+{% block content %}
+<div class="add-food-page">
+<div class="add-food-card">
+    <div class="food-form-header">
+        <div class="food-form-icon">
+            🍽️
+        </div>
+        <div>
+            <h2>
+                ویرایش غذا
+            </h2>
+            <p>
+                اطلاعات غذا را ویرایش کنید.
+            </p>
+        </div>
+    </div>
+    <form method="POST"
+          enctype="multipart/form-data">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">
+                    نام غذا
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ food['name'] }}"
+                    placeholder="مثلاً پیتزا مخصوص"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="category">
+                    دسته‌بندی
+                </label>
+                <select
+                    id="category"
+                    name="category"
+                    required>
+                    {% for category in categories %}
+                        <option
+                            value="{{ category['category_id'] }}"
+                            {% if category['category_id'] == food['category_id'] %}
+                                selected
+                            {% endif %}>
+                            {{ category['name'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">
+                توضیحات غذا
+            </label>
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="توضیحات غذا را وارد کنید..."
+                required
+            >{{ food['description'] }}</textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="price">
+                    قیمت
+                </label>
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    value="{{ food['price'] }}"
+                    placeholder="مثلاً 250000"
+                    min="0"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="status">
+                    وضعیت غذا
+                </label>
+                <select
+                    id="status"
+                    name="status"
+                    required>
+                    <option
+                        value="existing"
+                        {% if food['status'] == 'existing' %}
+                            selected
+                        {% endif %}>
+                        موجود
+                    </option>
+                    <option
+                        value="Out of stock"
+                        {% if food['status'] == 'Out of stock' %}
+                            selected
+                        {% endif %}>
+                        ناموجود
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="image">
+                تصویر غذا
+            </label>
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept=".jpg,.jpeg,.png,.webp">
+            <small>
+                اگر می‌خواهید تصویر را تغییر دهید، تصویر جدید انتخاب کنید.
+                <br>
+                فرمت‌های مجاز: JPG، JPEG، PNG، WEBP
+            </small>
+        </div>
+        <div class="current-food-image">
+            <p>
+                تصویر فعلی:
+            </p>
+            <img
+                src="{{ url_for('static', filename='images/products/' + food['image']) }}"
+                alt="{{ food['name'] }}">
+        </div>
+        <div class="form-actions">
+            <a
+                href="{{ url_for('manage_foods') }}"
+                class="cancel-button">
+                انصراف
+            </a>
+            <button
+                type="submit"
+                class="save-food-button">
+                ویرایش ✔
+            </button>
+        </div>
+    </form>
+</div>
+</div>
+{% endblock %}

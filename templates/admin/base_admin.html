@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        پنل مدیریت
+        {% endblock %}
+    </title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="admin-container">
+    <aside class="sidebar">
+        <div class="admin-logo">
+            <div class="logo-circle">
+                🍽️
+            </div>
+            <h2>
+                رستوران ما
+            </h2>
+            <p>
+                پنل مدیریت
+            </p>
+        </div>
+        <nav class="admin-menu">
+            <a href="{{ url_for('admin_dashboard') }}">
+                🏠
+                <span>داشبورد</span>
+            </a>
+            <a href="{{ url_for('manage_foods') }}">
+                🍽️
+                <span>مدیریت غذاها</span>
+            </a>
+            <a href="{{ url_for('add_food') }}">
+                ➕
+                <span>افزودن غذا</span>
+            </a>
+            <a href="{{ url_for('admin_logout') }}">
+                🚪
+                <span>خروج</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="admin-content">
+        <header class="admin-topbar">
+            <h1>
+                {% block page_title %}
+                پنل مدیریت
+                {% endblock %}
+            </h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <div class="admin-user">
+                {% if session.get("admin_id") %}
+                    <span>
+                        👤 {{ session.get("admin_username") }}
+                    </span>
+                    <a href="{{ url_for('admin_logout') }}">
+                        خروج
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('admin_login') }}">
+                        🔐 ورود مدیر
+                    </a>
+                {% endif %}
+            </div>
+        </header>
+        <section class="admin-page">
+            {% block content %}
+            {% endblock %}
+        </section>
+    </main>
+</div>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const messages = document.querySelectorAll(".flash-message");
+        messages.forEach(function(message){
+            setTimeout(function(){
+                message.classList.add("hide");
+                setTimeout(function(){
+                    message.remove();
+                },600);
+            },3000);
+        });
+    });
+    </script>
+</body>
+
+</html>
