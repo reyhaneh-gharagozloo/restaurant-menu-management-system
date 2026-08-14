@@ -110,6 +110,7 @@ Restaurant/
 │       └── products/
 │
 └── README.md
+```
 
 ## ⚙️ Configuration
 
