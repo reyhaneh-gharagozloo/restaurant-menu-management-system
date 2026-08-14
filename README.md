@@ -76,6 +76,7 @@ Flask sessions are used to keep the administrator logged in while accessing prot
 
 ## 📁 Project Structure
 
+```text
 Restaurant/
 │
 ├── app.py
